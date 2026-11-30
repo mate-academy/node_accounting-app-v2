@@ -1,6 +1,7 @@
 'use strict';
 
 const expensesService = require('../services/expensesService');
+const { getOneUser } = require('../services/usersService');
 
 const isValid = (exp) => {
   if (!exp) {
@@ -44,6 +45,10 @@ const getAllExp = (req, res) => {
 
     if (Number.isNaN(userId)) {
       userId = undefined;
+    } else if (!getOneUser(userId)) {
+      res.sendStatus(404);
+
+      return;
     }
   }
 

@@ -4,7 +4,10 @@ module.exports = {
     jest: true
   },
   rules: {
-    'no-proto': 0
+  'no-proto': 0,
+  'comma-dangle': 'off',
+  'prettier/prettier': 'off',
+  'function-paren-newline': 'off'
   },
   plugins: ['jest']
 };

@@ -14,30 +14,28 @@ function getExpenses(userId, categories, from, to) {
   let filteredExpenses = expenses;
 
   if (userId !== undefined) {
-    filteredExpenses = expenses.filter((item) => item.userId === userId);
+    filteredExpenses = filteredExpenses.filter((item) => item.userId === userId);
   }
 
   if (categories !== undefined) {
-    filteredExpenses = expenses.filter(item => categories.includes(item.category));
+    filteredExpenses = filteredExpenses.filter((item) =>
+      categories.includes(item.category),
+    );
   }
 
   if (from !== undefined) {
-    filteredExpenses = expenses.filter((item) => {
+    filteredExpenses = filteredExpenses.filter((item) => {
       const dateOfExpense = new Date(item.spentAt);
 
-      if (dateOfExpense.getTime() >= from.getTime()) {
-        return item;
-      }
+      return dateOfExpense.getTime() >= from.getTime();
     });
   }
 
   if (to !== undefined) {
-    filteredExpenses = expenses.filter((item) => {
+    filteredExpenses = filteredExpenses.filter((item) => {
       const dateOfExpense = new Date(item.spentAt);
 
-      if (dateOfExpense.getTime() <= to.getTime()) {
-        return item;
-      }
+      return dateOfExpense.getTime() <= to.getTime();
     });
   }
 
