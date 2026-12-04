@@ -92,7 +92,7 @@ function createServer() {
   app.post('/expenses', (req, res) => {
     const { userId, spentAt, title, amount, category, note } = req.body;
 
-    if (!userId || !spentAt || !title || amount === undefined) {
+    if (!userId || !spentAt || !title || amount === undefined || !category) {
       res.status(400);
       res.json({ message: 'Missing required fields' });
 
