@@ -1,0 +1,48 @@
+function getAllUsers(users) {
+  return users;
+}
+
+function getUsersById(users, id) {
+  return users.find((user) => user.id === id);
+}
+
+function postNewUser(users, name) {
+  const newUser = {
+    id: Date.now(),
+    name,
+  };
+
+  users.push(newUser);
+
+  return newUser;
+}
+
+function deleteUser(users, id) {
+  const index = users.filter((user) => user.id !== id);
+
+  if (index === -1) {
+    return null;
+  }
+
+  return users.splice(index, 1)[0];
+}
+
+function patchUser(users, id, newName) {
+  const user = getUsersById(users, id);
+
+  if (!user) {
+    return null;
+  }
+
+  user.name = newName;
+
+  return user;
+}
+
+module.exports = {
+  getAllUsers,
+  getUsersById,
+  postNewUser,
+  deleteUser,
+  patchUser,
+};
