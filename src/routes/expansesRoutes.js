@@ -12,7 +12,7 @@ const expansesRouter = express.Router();
 
 expansesRouter.get('/', getExpensesController);
 expansesRouter.get('/:id', getExpenseController);
-expansesRouter.get('/:id', getExpenseByUserIdController);
+expansesRouter.get('/user/:userId', getExpenseByUserIdController);
 expansesRouter.post('/', addNewExpenseController);
 expansesRouter.delete('/:id', deleteExpenseController);
 expansesRouter.patch('/:id', updateExpenseController);

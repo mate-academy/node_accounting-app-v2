@@ -18,7 +18,7 @@ function postNewUser(users, name) {
 }
 
 function deleteUser(users, id) {
-  const index = users.filter((user) => user.id !== id);
+  const index = users.findIndex((user) => Number(user.id) === Number(id));
 
   if (index === -1) {
     return null;

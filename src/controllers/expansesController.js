@@ -84,14 +84,13 @@ function addNewExpenseController(req, res) {
   const expenses = req.app.locals.expenses;
   const expensesDate = req.body;
 
-  const { userId, spentAt, title, amount, category, note } = expensesDate;
-  const user = getUsersById(users, Number(userId));
-
-  if (!user) {
+  if (!expensesDate) {
     return res.status(400).json({
-      message: 'User not found',
+      message: 'Request body is required',
     });
   }
+
+  const { userId, spentAt, title, amount, category, note } = expensesDate;
 
   if (
     userId === undefined ||
@@ -103,6 +102,14 @@ function addNewExpenseController(req, res) {
   ) {
     return res.status(400).json({
       message: 'Reqiured fields are misasing',
+    });
+  }
+
+  const user = getUsersById(users, Number(userId));
+
+  if (!user) {
+    return res.status(400).json({
+      message: 'User not found',
     });
   }
 
@@ -136,6 +143,12 @@ function updateExpenseController(req, res) {
   const expenses = req.app.locals.expenses;
   const { id } = req.params;
   const newExpenseDate = req.body;
+
+  if (!newExpenseDate) {
+    return res.status(400).json({
+      message: 'Request body is required',
+    });
+  }
 
   if (!id) {
     return res.status(400).json({
