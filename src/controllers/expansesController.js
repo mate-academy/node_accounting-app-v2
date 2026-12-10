@@ -61,12 +61,21 @@ function getExpenseController(req, res) {
 }
 
 function getExpenseByUserIdController(req, res) {
+  const users = req.app.locals.users;
   const expenses = req.app.locals.expenses;
   const { id } = req.params;
 
   if (!id) {
     return res.status(400).json({
       message: 'UserId is required',
+    });
+  }
+
+  const user = getUsersById(users, Number(id));
+
+  if (!user) {
+    return res.status(404).json({
+      message: 'User not found',
     });
   }
 

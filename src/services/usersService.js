@@ -3,7 +3,7 @@ function getAllUsers(users) {
 }
 
 function getUsersById(users, id) {
-  return users.find((user) => user.id === id);
+  return users.find((user) => Number(user.id) === Number(id));
 }
 
 function postNewUser(users, name) {
