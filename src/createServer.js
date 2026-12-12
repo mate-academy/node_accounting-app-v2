@@ -126,7 +126,7 @@ function createServer() {
     const user = users.find((item) => item.id === userId);
 
     if (!user) {
-      return res.status(400).send({ error: 'User not found' });
+      return res.status(404).send({ error: 'User not found' });
     }
 
     const id = nextExpenseId++;
