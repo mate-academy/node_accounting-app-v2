@@ -21,8 +21,8 @@ They are well-described in a [documentation](https://app.swaggerhub.com/apis/YUR
 ## Technical requirements
 
 Additional to positive cases you for every request you should:
-- return 404 with any message if expected entity doesn't exist.
-- return 400 with any message if required parameter is not passed.
+- return 404 with any message when the requested resource does not exist (e.g. GET, PATCH, or DELETE by ID).
+- return 400 with any message when a required parameter is missing or when the request body contains a reference to a non-existent entity (e.g. creating an expense with a non-existent userId).
 
 This behavior described in tests (expected and checked by tests).
 
