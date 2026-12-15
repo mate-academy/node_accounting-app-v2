@@ -115,7 +115,7 @@ function createServer() {
   app.post('/expenses', async (req, res) => {
     const { userId, spentAt, title, amount, category, note } = req.body;
 
-    if (!userId || !spentAt || !amount || !title) {
+    if (userId === undefined || !spentAt || !amount || !title) {
       return res.status(400).send({
         message: 'User ID, spent date, amount, and title are required',
       });
