@@ -1,3 +1,5 @@
+'use strict';
+
 const express = require('express');
 const { expenses, users, getNextExpenseId } = require('../data/store');
 
@@ -63,6 +65,7 @@ router.post('/', (req, res) => {
   };
 
   expenses.push(newExpense);
+
   res.status(201).json(newExpense);
 });
 
@@ -108,6 +111,7 @@ router.delete('/:id', (req, res) => {
   }
 
   expenses.splice(index, 1);
+
   res.sendStatus(204);
 });
 

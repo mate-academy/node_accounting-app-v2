@@ -1,5 +1,8 @@
+'use strict';
+
 const express = require('express');
 const { users, getNextUserId } = require('../data/store');
+
 const router = express.Router();
 
 // GET all users
@@ -48,6 +51,7 @@ router.patch('/:id', (req, res) => {
   }
 
   user.name = name;
+
   res.json(user);
 });
 
@@ -60,6 +64,7 @@ router.delete('/:id', (req, res) => {
   }
 
   users.splice(index, 1);
+
   res.sendStatus(204);
 });
 
