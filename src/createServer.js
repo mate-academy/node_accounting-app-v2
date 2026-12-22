@@ -114,7 +114,8 @@ function createServer() {
       Number.isNaN(Date.parse(spentAt)) ||
       typeof title !== 'string' ||
       title.trim() === '' ||
-      !Number.isInteger(amount) ||
+      typeof amount !== 'number' ||
+      !Number.isFinite(amount) ||
       typeof category !== 'string' ||
       category.trim() === '' ||
       (note !== undefined && typeof note !== 'string')
@@ -123,7 +124,7 @@ function createServer() {
     }
 
     if (!users.some(({ id }) => id === userId)) {
-      return res.status(400).json({ message: 'User not found' });
+      return res.status(404).json({ message: 'User not found' });
     }
 
     const expense = {
@@ -169,7 +170,9 @@ function createServer() {
           Number.isNaN(Date.parse(updates.spentAt)))) ||
       (updates.title !== undefined &&
         (typeof updates.title !== 'string' || updates.title.trim() === '')) ||
-      (updates.amount !== undefined && !Number.isInteger(updates.amount)) ||
+      (updates.amount !== undefined &&
+        (typeof updates.amount !== 'number' ||
+          !Number.isFinite(updates.amount))) ||
       (updates.category !== undefined &&
         (typeof updates.category !== 'string' ||
           updates.category.trim() === '')) ||
