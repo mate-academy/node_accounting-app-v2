@@ -124,7 +124,7 @@ function createServer() {
     }
 
     if (!users.some(({ id }) => id === userId)) {
-      return res.status(404).json({ message: 'User not found' });
+      return res.status(400).json({ message: 'User not found' });
     }
 
     const expense = {
