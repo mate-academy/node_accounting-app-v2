@@ -152,6 +152,18 @@ function createServer() {
       return;
     }
 
+    const { userId } = req.body;
+
+    if (userId !== undefined) {
+      const user = users.find((use) => use.id === userId);
+
+      if (!user) {
+        res.sendStatus(400);
+
+        return;
+      }
+    }
+
     Object.assign(found, req.body);
 
     res.json(found);
