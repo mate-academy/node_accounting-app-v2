@@ -77,6 +77,12 @@ function createServer() {
       return;
     }
 
+    if (!name) {
+      res.sendStatus(400);
+
+      return;
+    }
+
     found.name = name;
 
     res.json(found);
@@ -91,6 +97,12 @@ function createServer() {
     const found = users.find((user) => user.id === userId);
 
     if (!found) {
+      res.sendStatus(400);
+
+      return;
+    }
+
+    if (!spentAt || !title || amount === undefined || !category) {
       res.sendStatus(400);
 
       return;
