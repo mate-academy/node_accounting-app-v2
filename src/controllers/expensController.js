@@ -90,7 +90,15 @@ const updateExpense = (req, res) => {
     return;
   }
 
-  const { title } = req.body || {};
+  const { body } = req;
+
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    res.sendStatus(400);
+
+    return;
+  }
+
+  const { title } = body;
 
   if (title !== undefined && (typeof title !== 'string' || !title.trim())) {
     return res.sendStatus(400);
