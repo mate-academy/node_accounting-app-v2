@@ -9,13 +9,16 @@ const getById = (req, res) => {
 
   if (!userId) {
     res.sendStatus(400);
+
+    return;
   }
 
   const user = userServices.getUserById(userId);
 
   if (!user) {
     res.sendStatus(404);
-    res.send('');
+
+    return;
   }
 
   return res.status(200).json(user);
@@ -24,7 +27,7 @@ const getById = (req, res) => {
 const createUser = (req, res) => {
   const { name } = req.body;
 
-  if (typeof name !== 'string' || !name.trim()) {
+  if (!name || typeof name !== 'string' || !name.trim()) {
     res.sendStatus(400);
 
     return;
@@ -44,7 +47,14 @@ const updateUser = (req, res) => {
     return;
   }
 
-  const { name } = req.body || {};
+  const { name } = req.body;
+
+  if (!name) {
+    res.sendStatus(400);
+
+    return;
+  }
+
   const user = userServices.getUserById(userId);
 
   if (!user) {

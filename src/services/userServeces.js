@@ -1,7 +1,7 @@
-let users = [];
+const users = [];
 
 function resetUser() {
-  users = [];
+  users.length = 0;
 }
 
 function getUsers() {

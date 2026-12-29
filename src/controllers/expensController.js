@@ -3,8 +3,20 @@ const userServices = require('../services/userServeces');
 const get = (req, res) => {
   const { userId, categories, from, to } = req.query;
 
-  if (Number.isNaN(from) || Number.isNaN(to)) {
-    return res.sendStatus(404);
+  if (from !== undefined) {
+    const fromTime = Date.parse(from);
+
+    if (Number.isNaN(fromTime)) {
+      return res.sendStatus(400);
+    }
+  }
+
+  if (to !== undefined) {
+    const toTime = Date.parse(to);
+
+    if (Number.isNaN(toTime)) {
+      return res.sendStatus(400);
+    }
   }
 
   const result = expensServices.getExpenses(userId, categories, from, to);

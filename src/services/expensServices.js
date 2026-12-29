@@ -71,6 +71,12 @@ function updateExpense(expens, name, id, userId) {
     userId,
   };
 
+  const index = expenses.findIndex((e) => e.id === expens.id);
+
+  if (index !== -1) {
+    expenses[index] = updatedExpense;
+  }
+
   return updatedExpense;
 }
 
