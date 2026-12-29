@@ -1,11 +1,25 @@
 'use strict';
 
-// const express = require('express');
+const express = require('express');
+const usersRoutes = require('./routes/usersRoutes.js');
+const cors = require('cors');
+const expansesRouter = require('./routes/expansesRoutes.js');
 
 function createServer() {
-  // Use express to create a server
-  // Add a routes to the server
-  // Return the server (express app)
+  const server = express();
+
+  server.use(cors());
+  server.use(express.json());
+
+  server.locals.users = [];
+  server.locals.expenses = [];
+
+  server.use('/users', usersRoutes);
+  server.use('/expenses', expansesRouter);
+
+  server.on('error', () => {});
+
+  return server;
 }
 
 module.exports = {
