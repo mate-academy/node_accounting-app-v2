@@ -41,7 +41,14 @@ const getById = (req, res) => {
 };
 
 const createExpens = (req, res) => {
-  const { userId, spentAt, title, amount, category, note } = req.body;
+  const { body } = req;
+
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return res.sendStatus(400);
+  }
+
+  const { userId, spentAt, title, amount, category, note } = body;
+
   const parsedUserId = Number(userId);
 
   const user = userServices.getUserById(parsedUserId);

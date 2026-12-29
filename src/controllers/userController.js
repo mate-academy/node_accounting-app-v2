@@ -25,7 +25,15 @@ const getById = (req, res) => {
 };
 
 const createUser = (req, res) => {
-  const { name } = req.body;
+  const { body } = req;
+
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    res.sendStatus(400);
+
+    return;
+  }
+
+  const { name } = body;
 
   if (!name || typeof name !== 'string' || !name.trim()) {
     res.sendStatus(400);
@@ -47,13 +55,15 @@ const updateUser = (req, res) => {
     return;
   }
 
-  const { name } = req.body;
+  const { body } = req;
 
-  if (!name) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
     res.sendStatus(400);
 
     return;
   }
+
+  const { name } = body;
 
   const user = userServices.getUserById(userId);
 
